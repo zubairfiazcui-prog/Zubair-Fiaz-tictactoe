@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tic Tac Toe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <main class="container">
+    <header class="header">
+      <h1 class="logo">TIC<span class="logo-accent">TAC</span>TOE</h1>
+      <p class="tagline">Two players. Nine squares. One winner.</p>
+    </header>
+
+    <section class="scoreboard">
+      <div class="score-card score-x">
+        <span class="score-label">Player X</span>
+        <span class="score-value" id="score-x">0</span>
+      </div>
+      <div class="score-card score-draw">
+        <span class="score-label">Draws</span>
+        <span class="score-value" id="score-draw">0</span>
+      </div>
+      <div class="score-card score-o">
+        <span class="score-label">Player O</span>
+        <span class="score-value" id="score-o">0</span>
+      </div>
+    </section>
+
+    <div class="status-bar">
+      <div class="status-indicator" id="status-indicator"></div>
+      <p class="status-text" id="status-text">Player X's turn</p>
+    </div>
+
+    <div class="board-wrapper">
+      <div class="board" id="board" role="grid" aria-label="Tic Tac Toe board">
+        <button class="cell" data-index="0" aria-label="Cell 1" role="gridcell"></button>
+        <button class="cell" data-index="1" aria-label="Cell 2" role="gridcell"></button>
+        <button class="cell" data-index="2" aria-label="Cell 3" role="gridcell"></button>
+        <button class="cell" data-index="3" aria-label="Cell 4" role="gridcell"></button>
+        <button class="cell" data-index="4" aria-label="Cell 5" role="gridcell"></button>
+        <button class="cell" data-index="5" aria-label="Cell 6" role="gridcell"></button>
+        <button class="cell" data-index="6" aria-label="Cell 7" role="gridcell"></button>
+        <button class="cell" data-index="7" aria-label="Cell 8" role="gridcell"></button>
+        <button class="cell" data-index="8" aria-label="Cell 9" role="gridcell"></button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-primary" id="reset-btn">New Round</button>
+      <button class="btn btn-ghost" id="clear-scores-btn">Clear Scores</button>
+    </div>
+
+    <!-- Win overlay -->
+    <div class="overlay" id="overlay" aria-hidden="true">
+      <div class="overlay-card">
+        <div class="overlay-icon" id="overlay-icon"></div>
+        <h2 class="overlay-title" id="overlay-title"></h2>
+        <p class="overlay-sub" id="overlay-sub"></p>
+        <button class="btn btn-primary" id="overlay-btn">Play Again</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/game.js"></script>
+</body>
+</html>
